@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Statistics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            color: #333;
+            font-size: 18px;
+            word-break: break-all;
+        }
+
+        .stat-value.big {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+        }
+
+        .url-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .qr-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .qr-section h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .date-info {
+            color: #999;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 URL Statistics</h1>
+
+        <div class="stat-card">
+            <div class="stat-label">Total Clicks</div>
+            <div class="stat-value big">{{ url.clicks }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Short URL</div>
+            <div class="url-box">{{ short_url }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Original URL</div>
+            <div class="url-box">{{ url.original_url }}</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Created</div>
+            <div class="stat-value">{{ url.created_at|date:"F d, Y" }}</div>
+            <div class="date-info">{{ url.created_at|timesince }} ago</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Short Code</div>
+            <div class="stat-value">{{ url.short_code }}</div>
+        </div>
+
+        <div class="button-group">
+            <a href="/" class="btn btn-primary">Create New</a>
+            <a href="/all/" class="btn btn-secondary">View All URLs</a>
+        </div>
+    </div>
+</body>
+</html>
